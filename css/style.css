@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
 /* CSS Reset usando o caracter coringa (*) */
 *{
     margin: 0;  /* Margem externa (da borda para fora)*/
@@ -30,7 +32,7 @@
 /* regra de formatação */
 
 body{
-    font-family: Arial, Helvetica, sans-serif; /* fonte do texto*/
+    font-family:"Roboto"; /* fonte do texto*/
     background-color: var(--cor-fundo-página);
 }
 header{
@@ -41,7 +43,7 @@ header{
 }
 h1{
     font-size: 60px;             /* tamanho da letra */
-    
+    font-weight:900;
 }
 p{
     font-size: 18px;
@@ -93,7 +95,9 @@ section h2{
     border-bottom: 3px solid var(--cor-marrom-medio);
     margin-bottom: 20px;
     padding-bottom:8px;
+    font-family:"Playfair Display";
 }
+
 section p{
     margin-bottom: 15px;
     line-height: 150%;
