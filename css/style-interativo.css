@@ -79,6 +79,9 @@
 .escondido {
     display: none;
 }
+.nova{
+    font-size: 2em;
+}
 
 .cardapio-secreto {
     margin-top: 16px;
