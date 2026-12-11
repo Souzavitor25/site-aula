@@ -124,3 +124,66 @@ botoesBebida.forEach(function (botaoClicado) {
 
 })
 
+/*
+06 - FORMULÁRIO DE PEDIDO ONLINE
+*/
+
+// Pegar os campos do formulário
+const formPedido = document.getElementById("form-pedido")
+const campoItem = document.getElementById("item-pedido")
+const listaPedido = document.getElementById("lista-pedido")
+const totalPedido = document.getElementById("total-pedido")
+
+// Criar uma função para calcular a quantidade de itens no pedido
+function atualizarTotal(){
+
+    // children = os <li> que estão dentro da <ul>
+    const quantidade = listaPedido.children.length
+
+    if(quantidade === 0){
+        totalPedido.textContent = "Seu pedido está vazio"
+    }else{
+        totalPedido.textContent = "Itens no pedido: " + quantidade
+    }
+    
+}
+
+// Quando o botão do formulário for clicado 
+formPedido.addEventListener("submit", function (event) {
+   event.preventDefault()       /* impede que o formulário recarregue a página */
+
+// Recupera o texto digitado 
+const textoDigitado = campoItem.value.trim()    /* trim() tira os espaços vazios das pontas */
+if (textoDigitado === ""){
+  campoItem.focus()
+  return       // return interrompe a execução
+} 
+
+
+
+
+   // Cria o <li> e coloca o texto digitado nele
+   const item = document.createElement("li")
+   item.textContent = textoDigitado
+
+   // Criar o botão de remover e colocar dentro do <li>
+   const botaoRemover = document.createElement("button")
+   botaoRemover.type = "button"
+   botaoRemover.className = "btn-remover"
+   botaoRemover.innerHTML = "<i class='bi bi-x-lg'></i>"
+   item.appendChild(botaoRemover)
+   
+   // Remover o item quando clicado 
+   botaoRemover.addEventListener("click", function () {
+      item.remove()
+      atualizarTotal()
+   })
+
+   // Insere o <li> com o texto dentro da <ul>
+   listaPedido.appendChild(item)
+
+   // Limpar o campo de digitação
+   campoItem.value = ""
+   campoItem.focus()                 /* colocar cursor de volta no campo */
+   atualizarTotal() 
+})
